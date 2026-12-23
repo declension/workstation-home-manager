@@ -130,6 +130,8 @@ in {
           cleanup = "!${gitCleanup}";
           cleanup-force = "!${gitCleanup} --force";
         };
+        # Same remote; Nix's LFS fetcher warns about the SCP-style `git@gitlab.com:` form.
+        url."ssh://git@gitlab.com/".insteadOf = "git@gitlab.com:";
         user = {
           name = "Nick Boultbee";
           email =
